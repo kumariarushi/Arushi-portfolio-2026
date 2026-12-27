@@ -226,3 +226,15 @@ button:hover {
     margin: 15px 0;
     border-radius: 10px;
 }
+/* Match all contact form fonts */
+#contact-form input,
+#contact-form textarea {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+#contact-form input::placeholder,
+#contact-form textarea::placeholder {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
