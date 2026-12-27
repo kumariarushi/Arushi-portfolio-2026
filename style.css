@@ -146,8 +146,8 @@ button:hover {
     resize: none;
     min-height: 38px;
     max-height: 38px;
+    font-family: Arial, sans-serif;
 }
-
 #contact-form button {
     height: 38px;
     padding: 0 18px;
