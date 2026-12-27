@@ -4,25 +4,48 @@ function showMessage() {
 }
 
 // Load Projects
+// Load Projects
 fetch("/api/projects")
-    .then(response => response.json())
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("Could not load projects");
+        }
+        return response.json();
+    })
     .then(projects => {
-        const projectList = document.getElementById("projects-list");
-
-        projectList.innerHTML = "";
-
-        projects.forEach(project => {
-            projectList.innerHTML += `
-                <div class="project-card">
-                    <h3>${project.name}</h3>
-                    <p>Technology: ${project.technology}</p>
-                </div>
-            `;
-        });
+        displayProjects(projects);
     })
     .catch(error => {
-        console.log("Error loading projects:", error);
+        console.log("Using backup projects:", error);
+
+        const backupProjects = [
+            {
+                name: "My First Website",
+                technology: "HTML, CSS, JavaScript and SQLite"
+            },
+            {
+                name: "Creative Projects",
+                technology: "Animation and Game Design"
+            }
+        ];
+
+        displayProjects(backupProjects);
     });
+
+function displayProjects(projects) {
+    const projectList = document.getElementById("projects-list");
+
+    projectList.innerHTML = "";
+
+    projects.forEach(project => {
+        projectList.innerHTML += `
+            <div class="project-card">
+                <h3>${project.name}</h3>
+                <p>Technology: ${project.technology}</p>
+            </div>
+        `;
+    });
+}
 
 // Contact Form
 const contactForm = document.getElementById("contact-form");
